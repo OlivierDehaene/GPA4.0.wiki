@@ -1,11 +1,4 @@
 ## Introduction
 
 [Word2Phonetic](https://github.com/OlivierDehaene/word2phonetic), or
-[w2p](https://github.com/OlivierDehaene/word2phonetic) is a submodule developed for the [Tensor2Tensor](https://github.com/tensorflow/tensor2tensor) library. 
-It provides an easy to use grapheme-phoneme alignement tool for any given language.
-
-## Methodology
-
-W2p builds on [JOINTLY LEARNING TO ALIGN AND CONVERT GRAPHEMES TO PHONEMES
-WITH NEURAL ATTENTION MODELS](https://arxiv.org/pdf/1610.06540.pdf) and [ATTENTION IS ALL YOU NEED](https://arxiv.org/pdf/1706.03762.pdf), using the Tensor2Tensor Transformer model to provide state of the art phonology translation, relying on its intern encoder self-attention and encoder-decoder attention to create a likely grapheme-phoneme alignement for any given corpus.
-
+[w2p](https://github.com/OlivierDehaene/word2phonetic) is a submodule developed for the [Tensor2Tensor](https://github.com/tensorflow/tensor2tensor) library. It does Grapheme-to-Phoneme (G2P) conversion and Grapheme-Phoneme-Alignement using the Transformer model. Transformer is a sequence-to-sequence model that was successfully applied to numerous tasks, including Neural Machine Translation [[1]](https://arxiv.org/pdf/1706.03762.pdf). G2P is a task that was solved in the past using LSTM RNN based architectures [[2]](https://arxiv.org/pdf/1506.00196.pdf) [[3]](https://arxiv.org/pdf/1610.06540.pdf). We build on these results and propose a new G2P and semi-supervised GPAlignement tool.
