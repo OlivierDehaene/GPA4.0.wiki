@@ -1,0 +1,1 @@
+* [Installation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#installation)
