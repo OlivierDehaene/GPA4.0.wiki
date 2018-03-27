@@ -1,1 +1,6 @@
 * [Installation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#installation)
+* [Dataset Preparation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#dataset-preparation)
+* [Dataset Preparation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#dataset-preparation)
+* [Dataset Preparation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#dataset-preparation)
+* [Dataset Preparation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#dataset-preparation)
+* [Dataset Preparation](https://github.com/OlivierDehaene/word2phonetic/wiki/Train#dataset-preparation)
