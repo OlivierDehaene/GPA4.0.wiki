@@ -17,7 +17,7 @@ If the phonology translation is encoded with more than one character phonemes (f
 DATA_DIR=$HOME/w2p/data
 mkdir -p $DATA_DIR
 
-w2p_create_vocab
+w2p-create_vocab
   --dataset_path=path \
   --output_dir=$DATA_DIR
 ```
@@ -25,7 +25,7 @@ w2p_create_vocab
 ### Dataset spliting
 By default, the test size is 25%. The Tensor2Tensor library will automatically create a 7.5% validation set later on.
 ```
-w2p_train_test_split
+w2p-train_test_split
   --datasert_path=path \
   --output_dir=$DATA_DIR
 ```
