@@ -9,10 +9,10 @@ pip install -e .
 ```
 
 ## Dataset preparation
-Your dataset needs to be a csv format file with one word and its phonology translation per line. By default the csv separator is set to ";".
+Your dataset needs to be a csv format file with one word and its phonology translation per line. By default the csv separator is set to ",".
 
 ### Multiple char phonemes
-If the phonology translation is encoded with more than one character phonemes (for example, in the CMUDict: phonetic;F AH N EH T IH K whereas in Manulex:phonème;fonEm), you first need to create a vocabulary file for your dataset. By default the phonology separator is " ".
+If the phonology translation is encoded with more than one character phonemes (for example, in the CMUDict: phonetic,F AH N EH T IH K whereas in Manulex:phonème,fonEm), you first need to create a vocabulary file for your dataset. By default the phonology separator is " ".
 ```
 DATA_DIR=$HOME/w2p/data
 mkdir -p $DATA_DIR
