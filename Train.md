@@ -26,7 +26,7 @@ w2p-create_vocab
 By default, the test size is 25%. The Tensor2Tensor library will automatically create a 7.5% validation set later on.
 ```
 w2p-train_test_split
-  --datasert_path=path \
+  --dataset_path=path \
   --output_dir=$DATA_DIR
 ```
 
@@ -52,11 +52,13 @@ echo "world" >> $DECODE_FILE
 
 w2p-decoder 
   --model_dir=$TRAIN_DIR \
+  --data_dir=$DATA_DIR \
   --decode_from_file=$DECODE_FILE \
-  --decode_to_file=phonoly_gpmatch.csv
+  --decode_to_file=phonology_gpmatch.csv
+
   
 # See the phonology translation and the grapheme-phoneme alignement
-cat translation.en
+cat phonology_gpmatch.csv
 ```
 
 ## Evaluate
@@ -64,6 +66,7 @@ Evaluates the phonology translation using Word Error Rate (WER) and Phoneme Erro
 ```
 w2p-evaluate
   --model_dir=$TRAIN_DIR \
+  --data_dir=$DATA_DIR \
   --data=$DATA_DIR/test_dataset.csv 
 ```
 
@@ -72,5 +75,6 @@ Finds all grapheme-phoneme combinaison in a given file, their frequency, their g
 ```
 w2p-stats
   --model_dir=$TRAIN_DIR \
+  --data_dir=$DATA_DIR \
   --data=$DATA_DIR/test_dataset.csv 
 ```
