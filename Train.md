@@ -9,10 +9,10 @@ pip install -e .
 ```
 
 ## Dataset preparation
-Your dataset needs to be a csv format file with one word and its phonology translation per line. By default the csv separator is set to ",".
+Your dataset needs to be a csv format file with one word and its phonology translation per line. By default the csv separator is set to "," and the phonology is separated every char. 
 
-### Multiple char phonemes
-If the phonology translation is encoded with more than one character phonemes (for example, in the CMUDict: phonetic,F AH N EH T IH K whereas in Manulex:phonème,fonEm), you first need to create a vocabulary file for your dataset. By default the phonology separator is " ".
+### Vocabulary
+You first need to create a vocabulary file for your dataset.
 ```
 DATA_DIR=$HOME/w2p/data
 mkdir -p $DATA_DIR
@@ -31,25 +31,24 @@ w2p-train_test_split
 ```
 
 ## Train
-By default, w2p builds a char based neural translation model. If your phonology is encoded with more than one char, use word_to_phonetic_vocab instead.
 ```
 TRAIN_DIR=$HOME/w2p/checkpoints
 mkdir -p $TRAIN_DIR
 
 # *  If you run out of memory, add --hparams='batch_size=1024'.
-# *  If you have a multiple char phonology, add --problem='word_to_phonetic_vocab'
 w2p-train # a simple t2t-trainer wrapper with w2p default settings
   --data_dir=$DATA_DIR \
   --output_dir=$TRAIN_DIR 
 ```
 
 ## Decode
-Your file should have one word per line. Creates a csv formated file with word,phonology,alignement.
+Your file should have one word per line. Creates a csv formated file with word,phonology,alignement. You can provide a GpProg csv file to add lessons.
 ```
 DECODE_FILE=./decode_this.txt
 echo "Hello" >> $DECODE_FILE
 echo "world" >> $DECODE_FILE
 
+# *  If you have a gpProg.csv, add --gp_prog=path_to_prog.
 w2p-decoder 
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
