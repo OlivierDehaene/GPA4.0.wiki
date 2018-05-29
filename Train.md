@@ -17,7 +17,7 @@ You first need to create a vocabulary file for your dataset.
 DATA_DIR=$HOME/gpa/data
 mkdir -p $DATA_DIR
 
-gpa-create_vocab
+gpa-create_vocab \
   --dataset_path=path \
   --output_dir=$DATA_DIR
 ```
@@ -25,7 +25,7 @@ gpa-create_vocab
 ### Dataset spliting
 By default, the test size is 25%. The Tensor2Tensor library will automatically create a 7.5% validation set later on.
 ```
-gpa-train_test_split
+gpa-train_test_split \
   --dataset_path=path \
   --output_dir=$DATA_DIR
 ```
@@ -36,7 +36,9 @@ TRAIN_DIR=$HOME/gpa/checkpoints
 mkdir -p $TRAIN_DIR
 
 # *  If you run out of memory, add --hparams='batch_size=1024'.
-gpa-train # a simple t2t-trainer wrapper with gpa default settings
+
+# a simple t2t-trainer wrapper with gpa default settings
+gpa-train \ 
   --data_dir=$DATA_DIR \
   --output_dir=$TRAIN_DIR 
 ```
@@ -49,7 +51,7 @@ echo "Hello" >> $DECODE_FILE
 echo "world" >> $DECODE_FILE
 
 # *  If you have a gpProg.csv, add --gp_prog=path_to_prog.
-gpa-decoder 
+gpa-decoder \
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
   --decode_from_file=$DECODE_FILE \
@@ -63,7 +65,7 @@ cat phonology_gpmatch.csv
 ## Evaluate
 Evaluates the phonology translation using Word Error Rate (WER) and Phoneme Error Rate (PER).
 ```
-gpa-evaluate
+gpa-evaluate \
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
   --data=$DATA_DIR/test_dataset.csv 
@@ -72,7 +74,7 @@ gpa-evaluate
 ## Statistics
 Finds all grapheme-phoneme combinaison in a given file, their frequency, their grapheme consistency and phoneme consistency.
 ```
-gpa-stats
+gpa-stats \
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
   --data=$DATA_DIR/dataset.csv \
