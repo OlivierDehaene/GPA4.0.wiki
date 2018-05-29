@@ -5,7 +5,7 @@ git clone https://github.com/OlivierDehaene/word2phonetic
 
 # Install the w2p package and its dependencies
 cd word2phonetic
-pip install -e .
+pip install .
 ```
 
 ## Dataset preparation
@@ -75,5 +75,6 @@ Finds all grapheme-phoneme combinaison in a given file, their frequency, their g
 w2p-stats
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
-  --data=$DATA_DIR/test_dataset.csv 
+  --data=$DATA_DIR/dataset.csv \
+  --output_dir=$DATA_DIR
 ```
