@@ -4,8 +4,8 @@
 git clone https://github.com/OlivierDehaene/GPA4.0
 
 # Install the gpa package and its dependencies
-cd gpa4.0
-pip install .
+cd GPA4.0
+pip install -e .
 ```
 
 ## Dataset preparation
