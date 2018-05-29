@@ -1,10 +1,10 @@
 ## Installation
 ```
 # Clone the repository
-git clone https://github.com/OlivierDehaene/word2phonetic
+git clone https://github.com/OlivierDehaene/GPA4.0
 
-# Install the w2p package and its dependencies
-cd word2phonetic
+# Install the gpa package and its dependencies
+cd gpa4.0
 pip install .
 ```
 
@@ -14,10 +14,10 @@ Your dataset needs to be a csv format file with one word and its phonology trans
 ### Vocabulary
 You first need to create a vocabulary file for your dataset.
 ```
-DATA_DIR=$HOME/w2p/data
+DATA_DIR=$HOME/gpa/data
 mkdir -p $DATA_DIR
 
-w2p-create_vocab
+gpa-create_vocab
   --dataset_path=path \
   --output_dir=$DATA_DIR
 ```
@@ -25,18 +25,18 @@ w2p-create_vocab
 ### Dataset spliting
 By default, the test size is 25%. The Tensor2Tensor library will automatically create a 7.5% validation set later on.
 ```
-w2p-train_test_split
+gpa-train_test_split
   --dataset_path=path \
   --output_dir=$DATA_DIR
 ```
 
 ## Train
 ```
-TRAIN_DIR=$HOME/w2p/checkpoints
+TRAIN_DIR=$HOME/gpa/checkpoints
 mkdir -p $TRAIN_DIR
 
 # *  If you run out of memory, add --hparams='batch_size=1024'.
-w2p-train # a simple t2t-trainer wrapper with w2p default settings
+gpa-train # a simple t2t-trainer wrapper with gpa default settings
   --data_dir=$DATA_DIR \
   --output_dir=$TRAIN_DIR 
 ```
@@ -49,7 +49,7 @@ echo "Hello" >> $DECODE_FILE
 echo "world" >> $DECODE_FILE
 
 # *  If you have a gpProg.csv, add --gp_prog=path_to_prog.
-w2p-decoder 
+gpa-decoder 
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
   --decode_from_file=$DECODE_FILE \
@@ -63,7 +63,7 @@ cat phonology_gpmatch.csv
 ## Evaluate
 Evaluates the phonology translation using Word Error Rate (WER) and Phoneme Error Rate (PER).
 ```
-w2p-evaluate
+gpa-evaluate
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
   --data=$DATA_DIR/test_dataset.csv 
@@ -72,7 +72,7 @@ w2p-evaluate
 ## Statistics
 Finds all grapheme-phoneme combinaison in a given file, their frequency, their grapheme consistency and phoneme consistency.
 ```
-w2p-stats
+gpa-stats
   --model_dir=$TRAIN_DIR \
   --data_dir=$DATA_DIR \
   --data=$DATA_DIR/dataset.csv \
